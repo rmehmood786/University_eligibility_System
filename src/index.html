@@ -1,19 +1,221 @@
-<html>
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>My Web Page</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    </head>
+    <title>University Student Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            color: #202a38;
+        }
+
+        header {
+            background: #153e68;
+            color: white;
+            padding: 18px 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 440px;
+            margin: 55px auto;
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px #00000015;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 42px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #153e68;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #687789;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 17px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #ccd4df;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            background: #1768ac;
+            color: white;
+            border: none;
+            padding: 14px;
+            margin-top: 25px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #104b80;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #778391;
+            margin-top: 22px;
+        }
+
+        .notice {
+            background: #fff4d6;
+            border-left: 4px solid #e0a000;
+            padding: 12px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        #result {
+            display: none;
+            background: #e3f6e9;
+            border: 1px solid #a7d9b6;
+            padding: 16px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
 
 <body>
-   
-        <h1>Welcome to My Web Page</h1> 
-        <a href="https://www.example.com">Visit Example.com</a>
-        <p>This is a sample paragraph of text on my web page.</p>   
 
-        </body>
+<header>
+    University Student Portal
+</header>
 
+<div class="container">
 
+    <div class="logo">🎓</div>
+
+    <h2>Welcome Back</h2>
+
+    <p class="subtitle">
+        Sign in to access your student account.
+    </p>
+
+    <div class="notice">
+        Authorised classroom simulation.
+        Use fictional demonstration credentials only.
+        Never enter a real password.
+    </div>
+
+    <form id="loginForm">
+
+        <label>Student Email</label>
+
+        <input
+            type="text"
+            id="email"
+            placeholder="student@example.com"
+            autocomplete="off"
+            required
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter a fictional password"
+            autocomplete="off"
+            required
+        >
+
+        <button type="submit">
+            Sign In
+        </button>
+
+    </form>
+
+    <div id="result">
+        <strong>Simulation completed!</strong>
+        <p>
+            Your fictional demonstration credentials
+            have been received by the local training server.
+            No information has been saved or transmitted
+            outside this computer.
+        </p>
+    </div>
+
+    <div class="footer">
+        University IT Services | Classroom Demonstration
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+
+        const response = await fetch("/demo-submit", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+
+            document.getElementById("result").style.display = "block";
+
+            document.getElementById("loginForm").reset();
+
+        } else {
+            alert("Unable to complete the demonstration.");
+        }
+
+    } catch (error) {
+        alert("Training server is unavailable.");
+    }
+
+});
+
+</script>
+
+</body>
 </html>
